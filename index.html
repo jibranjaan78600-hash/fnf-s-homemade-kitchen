@@ -14,9 +14,9 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#2A0A17;--ink:#FFE9F0;--pink:#FF5C93;--red:#FF7A8F;--yellow:#FFE45C;--on-yellow:#4A0F26;--card:#3D1324;--muted:#E5B3C4;--line:#6B2A42;color-scheme:dark}
 *{box-sizing:inherit;margin:0}
 html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.5 "DM Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+body{height:100dvh;max-width:100vw;background:var(--bg);color:var(--ink);font:400 17px/1.5 "DM Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:var(--pink);color:#fff}
+header{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:var(--pink);color:#fff}
 .brand{font-family:"Young Serif",Georgia,serif;font-size:1.1rem}
 nav{display:flex;gap:4px}
 nav button{font:700 .95rem "DM Sans",sans-serif;background:none;border:2px solid transparent;color:#fff;padding:6px 14px;border-radius:99px;cursor:pointer}
@@ -24,7 +24,7 @@ nav button[aria-current="true"]{background:var(--yellow);color:var(--on-yellow)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 main{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;min-height:0}
 main::-webkit-scrollbar{display:none}
-section{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:30px 20px 100px}
+section{min-width:0;flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:30px 20px 100px}
 .wrap{max-width:860px;margin:0 auto}
 .hero .wrap{display:grid;gap:28px;align-items:center}
 @media (min-width:760px){.hero .wrap{grid-template-columns:1.3fr 1fr}}
@@ -40,7 +40,7 @@ section{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:30px 20px 
 .badges div{background:var(--yellow);color:var(--on-yellow);border-radius:99px;padding:10px 16px;font-weight:700;text-align:center}
 h2{font-size:clamp(1.9rem,6vw,2.8rem);color:var(--red);margin-bottom:6px}
 .sub{color:var(--muted);margin-bottom:22px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 .card{background:var(--card);border:2px solid var(--pink);border-radius:18px;padding:16px 16px 12px}
 .card h3{font-size:1.3rem;margin-bottom:8px;color:var(--pink)}
 table{width:100%;border-collapse:collapse;font-size:.98rem}
@@ -67,7 +67,18 @@ ol li::before{content:counter(s);flex:0 0 34px;height:34px;border-radius:50%;bac
 .dots i{width:9px;height:9px;border-radius:50%;background:var(--muted);opacity:.5}
 .dots i.on{background:var(--pink);opacity:1;width:22px;border-radius:9px}
 @media (prefers-reduced-motion:reduce){main{scroll-behavior:auto}}
-@media (max-width:520px){.brand{font-size:.95rem}}
+@media (max-width:600px){
+header{flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px}
+.brand{font-size:1.05rem;text-align:center}
+nav{width:100%;justify-content:space-between;gap:2px}
+nav button{flex:1;padding:7px 4px;font-size:.88rem;text-align:center}
+section{padding:22px 16px 100px}
+body{font-size:16px}
+.btnrow .btn{flex:1 1 100%;text-align:center}
+.badges{grid-template-columns:1fr}
+.card img{height:130px}
+}
+@media (max-width:360px){nav button{font-size:.8rem}.hero h1{font-size:2.2rem}}
 </style>
 </head>
 <body>
