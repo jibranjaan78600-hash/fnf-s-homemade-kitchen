@@ -66,7 +66,23 @@ ol li::before{content:counter(s);flex:0 0 34px;height:34px;border-radius:50%;bac
 .dots span{pointer-events:auto;display:flex;gap:8px;background:var(--card);border:2px solid var(--pink);padding:12px 14px;border-radius:99px}
 .dots i{width:9px;height:9px;border-radius:50%;background:var(--muted);opacity:.5}
 .dots i.on{background:var(--pink);opacity:1;width:22px;border-radius:9px}
-@media (prefers-reduced-motion:reduce){main{scroll-behavior:auto}}
+.card{cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s;-webkit-tap-highlight-color:transparent;position:relative;overflow:hidden}
+.card img{transition:transform .5s cubic-bezier(.34,1.56,.64,1),filter .3s}
+.card h3{transition:transform .3s,color .3s}
+.card:active{transform:scale(.96)}
+@media (hover:hover){.card:hover{transform:translateY(-4px)}}
+.card.on{transform:translateY(-6px) scale(1.03);border-color:var(--red);box-shadow:0 14px 30px -8px rgba(229,25,94,.55),0 0 0 4px var(--yellow);z-index:2;animation:pop .55s cubic-bezier(.34,1.56,.64,1)}
+.card.on img{transform:scale(1.05) rotate(-1.5deg);filter:saturate(1.2)}
+.card.on h3{transform:translateX(6px);color:var(--red)}
+.card.on tr{animation:rowIn .45s ease-out both}
+.card.on tr:nth-child(2){animation-delay:.08s}.card.on tr:nth-child(3){animation-delay:.16s}.card.on tr:nth-child(4){animation-delay:.24s}.card.on tr:nth-child(5){animation-delay:.32s}.card.on tr:nth-child(6){animation-delay:.4s}
+.card.on td b{display:inline-block;animation:price .6s ease-out .3s both}
+.ripple{position:absolute;border-radius:50%;background:var(--yellow);opacity:.6;pointer-events:none;transform:scale(0);animation:ripple .7s ease-out forwards;z-index:3}
+@keyframes pop{0%{transform:scale(1)}35%{transform:translateY(-10px) scale(1.08) rotate(-1.5deg)}65%{transform:translateY(-4px) scale(1.01) rotate(.8deg)}100%{transform:translateY(-6px) scale(1.03)}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes price{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){main{scroll-behavior:auto}.card,.card img,.card h3{transition:none}.card.on,.card.on tr,.card.on td b,.ripple{animation:none}.card.on{transform:none}}
 @media (max-width:600px){
 header{flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px}
 .brand{font-size:1.05rem;text-align:center}
@@ -190,6 +206,23 @@ body{font-size:16px}
   document.getElementById('prev').onclick=function(){go(cur-1)};
   document.getElementById('next').onclick=function(){go(cur+1)};
   document.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(e){e.preventDefault();go(+a.dataset.go)}});
+  var cards=document.querySelectorAll('.grid .card');
+  function toggle(c,e){
+    var was=c.classList.contains('on');
+    cards.forEach(function(x){x.classList.remove('on')});
+    if(!was){
+      void c.offsetWidth;c.classList.add('on');
+      var r=c.getBoundingClientRect(),s=Math.max(r.width,r.height)*1.6,rp=document.createElement('span');
+      var px=e&&e.clientX?e.clientX-r.left:r.width/2,py=e&&e.clientY?e.clientY-r.top:r.height/2;
+      rp.className='ripple';rp.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(px-s/2)+'px;top:'+(py-s/2)+'px';
+      c.appendChild(rp);setTimeout(function(){rp.remove()},750);
+    }
+  }
+  cards.forEach(function(c){
+    c.setAttribute('tabindex','0');c.setAttribute('role','button');
+    c.addEventListener('click',function(e){toggle(c,e)});
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(c)}});
+  });
   document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
   window.addEventListener('resize',function(){pager.style.scrollBehavior='auto';pager.scrollLeft=cur*pager.clientWidth;pager.style.scrollBehavior=''});
 })();
